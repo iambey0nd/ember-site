@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember Table | Tandoor, Wok and Oven in Ghatkopar (demo)</title>
+<meta name="description" content="Demo website for a fictional pure-veg multi-cuisine restaurant in Ghatkopar. Designed by iambey0nd.">
+<meta name="theme-color" content="#161616">
+<link rel="preload" as="image" href="./img/hero.jpg">
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="ld-name">Ember Table</div>
+  <div class="ld-row"><span id="ld-n">0</span><span>%  LIGHTING THE FIRES</span></div>
+  <div class="ld-bar"><i id="ld-bar"></i></div>
+</div>
+<div id="wipe" aria-hidden="true"><span>Ember Table</span></div>
+<div id="progress" aria-hidden="true"><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header id="top">
+  <a class="brand" href="#hero">Ember Table</a>
+  <nav aria-label="Main"><a href="#heat">How hot</a><a href="#fires">The fires</a><a href="#menu">Menu</a><a href="#book">Book</a></nav>
+  <a class="cta" href="#book">Reserve a table</a>
+</header>
+
+<main>
+<section id="hero" class="hero">
+  <div class="hero-img"><img id="hero-img" src="./img/hero.jpg" alt="Sizzling paneer tikka on a cast-iron plate" fetchpriority="high"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-copy" id="hero-copy">
+    <div class="hero-l">
+      <div class="kick mono">TANDOOR · WOK · OVEN / GHATKOPAR</div>
+      <h1><span class="ln"><span>Fire</span></span><span class="ln"><span>first.</span></span></h1>
+    </div>
+    <div class="hero-r">
+      <p id="tagline"></p>
+      <div class="hero-act"><a class="pill" href="#menu">See the menu</a><span class="mono open" id="hours-s">OPEN 12 PM TO 12 AM</span></div>
+    </div>
+  </div>
+  <a class="scroll-cue mono" href="#heat" aria-label="Scroll down"><i></i>SCROLL</a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+<section id="heat" class="heat">
+  <div class="heat-in">
+    <div data-reveal>
+      <div class="mono step">STEP 1 · TELL US YOUR LIMIT</div>
+      <h2 class="big">How hot?</h2>
+    </div>
+    <div data-reveal style="--d:120ms">
+      <div class="heat-name" id="heat-name">Hot</div>
+      <p class="heat-line" id="heat-line"></p>
+      <label class="mono lab" for="heat-range">MAX HEAT</label>
+      <input id="heat-range" type="range" min="0" max="3" step="1" value="3" aria-label="Maximum heat level">
+      <div class="segs" id="segs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="ticks mono"><span>NONE</span><span>MILD</span><span>MEDIUM</span><span>HOT</span></div>
+      <div class="mono count"><b id="heat-count">12</b> DISHES MATCH <a href="#menu">SEE THEM →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="fires" class="fires wrap">
+  <div class="mono step red" data-reveal>STEP 2 · PICK A FIRE</div>
+  <div class="fires-grid">
+    <div class="fire-list" data-reveal>
+      <button class="fire on" data-fire="in" aria-pressed="true"><span class="mono">01 · NORTH INDIAN</span><b>Tandoor</b></button>
+      <button class="fire" data-fire="ch" aria-pressed="false"><span class="mono">02 · INDO-CHINESE</span><b>Wok</b></button>
+      <button class="fire" data-fire="it" aria-pressed="false"><span class="mono">03 · ITALIAN</span><b>Oven</b></button>
+      <p id="fire-desc"></p>
+    </div>
+    <div class="fire-photo" data-reveal id="fire-photo" style="--d:100ms">
+      <div class="fimg on" data-k="in"><img src="./img/tandoor.jpg" alt="Paneer and veg kebabs from the tandoor" loading="lazy"></div>
+      <div class="fimg" data-k="ch"><img src="./img/wok.jpg" alt="Noodles tossed in a flaming wok" loading="lazy"></div>
+      <div class="fimg" data-k="it"><img src="./img/oven.jpg" alt="Margherita pizza from the wood-fired oven" loading="lazy"></div>
+      <div class="fedge" id="fedge"></div>
+      <div class="fcap mono" id="fcap">01 / TANDOOR</div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="menu wrap">
+  <div class="mono step red" data-reveal>STEP 3 · THE ORDER RAIL · SAMPLE PRICES</div>
+  <div class="menu-head" data-reveal>
+    <h2 class="big m">On the rail.</h2>
+    <button class="toggle" id="jain" aria-pressed="false"><span class="trk"><span class="knob"></span></span>Jain options only</button>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Cuisine"></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <div class="empty" id="empty" hidden>Nothing at this heat. Turn it up and the rail refills.</div>
+  <div class="all"><button class="pill ghost" id="all-btn"></button></div>
+</section>
+
+<section class="tasting wrap">
+  <div class="docket cream rot-l" id="tdocket" data-reveal="docket">
+    <div class="mono d-t">EMBER TABLE · CHEF'S TABLE</div>
+    <div class="mono d-s">ORDER #05 · 5 COURSES · SAMPLE</div>
+    <div class="d-rows mono" id="t-rows"></div>
+    <div class="d-total mono"><span>TOTAL PER PERSON</span><b id="t-total">₹0</b></div>
+    <div class="mono d-n">100% vegetarian. Jain options on request. Sample price.</div>
+  </div>
+  <div data-reveal style="--d:140ms">
+    <h2 class="big t">Let the chef order.</h2>
+    <p class="lead">One set menu, five courses, cooked across all three fires. For tables of two to eight, any night, booked a day ahead.</p>
+    <div class="spread" data-reveal="clip"><img src="./img/spread.jpg" alt="Six vegetarian small plates on a shared table" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="room" class="room wrap">
+  <h2 class="big r" data-reveal>The room.</h2>
+  <div class="room-grid">
+    <figure class="s8 h440" data-reveal="clip"><img src="./img/kitchen.jpg" alt="The open kitchen and the pass" loading="lazy"></figure>
+    <figure class="s4 h440" data-reveal="clip" style="--d:100ms"><img src="./img/bar.jpg" alt="The mocktail bar" loading="lazy"></figure>
+    <figure class="s4 h300" data-reveal="clip"><img src="./img/family.jpg" alt="A round table set for four" loading="lazy"></figure>
+    <figure class="s8 h300" data-reveal="clip" style="--d:100ms"><img src="./img/long.jpg" alt="The long communal table" loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="book" class="book">
+  <div class="book-in">
+    <div data-reveal>
+      <div class="mono step">STEP 4 · YOUR TABLE</div>
+      <h2 class="big b">Book it.</h2>
+      <p class="book-p">We confirm on WhatsApp within the hour. Groups over 12, call us.</p>
+      <div class="mono book-i"><span id="i-addr"></span><br><span id="i-hours"></span><br><span id="i-phone"></span></div>
+    </div>
+    <form class="docket cream rot-r" id="form" novalidate data-reveal="docket" style="--d:140ms">
+      <div class="mono lab">DAY</div>
+      <div class="chips" id="days"></div>
+      <div class="guests"><div class="mono lab">GUESTS</div>
+        <div class="stepper"><button type="button" id="g-minus" aria-label="One fewer guest">−</button><output id="g-n">2</output><button type="button" id="g-plus" aria-label="One more guest">+</button></div>
+      </div>
+      <div class="mono lab">TIME</div>
+      <div class="chips times" id="times"></div>
+      <label class="mono lab" for="f-name">NAME</label>
+      <input id="f-name" autocomplete="name" placeholder="e.g. Mehta family">
+      <label class="mono lab" for="f-wa">WHATSAPP NUMBER</label>
+      <input id="f-wa" inputmode="tel" autocomplete="tel" placeholder="+91">
+      <button class="print" type="submit">Print my docket</button>
+      <div class="mono sent" id="sent" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-mark">Ember<br>Table</div>
+  <div class="mono foot-i"><span id="f-addr"></span><br><span>OPEN 12 PM TO 12 AM</span><br><span id="credit"></span></div>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
